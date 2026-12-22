@@ -179,8 +179,15 @@ form .btn:hover{background:#3be27b}
 .wl b{display:block;font:700 17px/1.25 Montserrat,sans-serif;margin-bottom:6px}
 .wl p{color:#cfe0e8;font-size:15px}
 .wsv{width:100%;height:auto;display:block;direction:ltr}
-.wpg{display:grid;grid-template-columns:2.07fr 1fr;gap:12px;align-items:stretch;direction:ltr}
-.wph{width:100%;height:100%;object-fit:cover;display:block;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.wpg{display:grid;grid-template-columns:2.07fr 1fr;gap:18px;align-items:stretch;direction:ltr;perspective:1100px;padding:14px 6px 26px}
+.w3{position:relative;border-radius:20px;transform-style:preserve-3d;transform:rotateY(var(--ry,-9deg)) rotateX(var(--rx,5deg)) translateZ(0);transition:transform .25s ease-out;box-shadow:1px 1px 0 #0d4a6e,2px 2px 0 #0b3f5e,3px 3px 0 #09344e,4px 4px 0 #072a3f,5px 5px 0 #052133,18px 30px 46px rgba(0,0,0,.55);will-change:transform}
+.w3b{--ry:9deg;transform-origin:left center}
+.w3a{transform-origin:right center}
+.w3 .wph{border-radius:20px;box-shadow:none;transform:translateZ(30px)}
+.w3::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(var(--ga,115deg),rgba(255,255,255,.32),rgba(255,255,255,0) 42%);transform:translateZ(31px)}
+@keyframes wfl{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.w3a{animation:wfl 6s ease-in-out infinite}.w3b{animation:wfl 6s ease-in-out -3s infinite}
+@media (prefers-reduced-motion:reduce){.w3{animation:none;transition:none}}
 .wtx text{fill:#fff;font:600 16px Inter,sans-serif;text-anchor:middle}
 html[lang=ar] .wtx text{font-family:Cairo,Inter,sans-serif}
 @media(max-width:860px){.wg{grid-template-columns:1fr}}
@@ -381,8 +388,8 @@ footer .an{margin-top:18px;font-size:12px;opacity:.7}
       </div>
     </div>
     <div class="wpg">
-      <img class="wph" src="facade.webp" width="1024" height="645" loading="lazy" alt="Мойщик Шахри Пок моет стеклянный фасад щёткой на телескопической штанге с земли">
-      <img class="wph" src="facade-2.webp" width="500" height="650" loading="lazy" alt="Мойка остекления здания с земли системой WFP">
+      <div class="w3 w3a"><img class="wph" src="facade.webp" width="1024" height="645" loading="lazy" alt="Мойщик Шахри Пок моет стеклянный фасад щёткой на телескопической штанге с земли"></div>
+      <div class="w3 w3b"><img class="wph" src="facade-2.webp" width="500" height="650" loading="lazy" alt="Мойка остекления здания с земли системой WFP"></div>
     </div>
   </div>
 </section>
@@ -673,6 +680,14 @@ setLang(LS.includes(saved)?saved:'ru');
 document.fonts?.ready.then(fit);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})
+</script>
+<script>;
+// 3D tilt of facade photos
+(()=>{const g=document.querySelector('.wpg');if(!g||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const cs=[...g.querySelectorAll('.w3')];
+g.addEventListener('pointermove',e=>{cs.forEach(c=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*18).toFixed(1)+'deg');c.style.setProperty('--rx',(-y*14).toFixed(1)+'deg');c.style.setProperty('--ga',(115+x*60).toFixed(0)+'deg')})});
+g.addEventListener('pointerleave',()=>cs.forEach(c=>{c.style.removeProperty('--ry');c.style.removeProperty('--rx');c.style.removeProperty('--ga')}));})();
+</script>
 </body>
 </html>
