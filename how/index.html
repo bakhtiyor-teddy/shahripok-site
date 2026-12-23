@@ -232,6 +232,14 @@ nav.open .mb span:nth-child(1){transform:translateY(7px) rotate(45deg)}nav.open 
 @media(max-width:1023px){header .links{display:none}.mb{display:flex}header .lang{margin-inline-start:auto}
 header nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;inset-inline:calc(-1*max(5vw,16px));background:var(--navy);padding:6px max(5vw,16px) 14px;border-bottom:1px solid #0e3a5a;box-shadow:0 18px 30px rgba(0,0,0,.35)}
 nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav.open .links a[aria-current=page]{box-shadow:none;color:var(--lt)}}
+.hph{position:relative;isolation:isolate;overflow:hidden}
+.hbg{position:absolute;inset:0;z-index:-2}.hbg img{width:100%;height:100%;object-fit:cover;object-position:70% 35%}
+.hph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,35,58,.96) 0%,rgba(4,35,58,.86) 42%,rgba(4,35,58,.5) 100%)}
+[dir=rtl] .hph::after{background:linear-gradient(270deg,rgba(4,35,58,.96) 0%,rgba(4,35,58,.86) 42%,rgba(4,35,58,.5) 100%)}
+[dir=rtl] .hbg img{transform:scaleX(-1)}
+@media(max-width:760px){.hph::after,[dir=rtl] .hph::after{background:linear-gradient(180deg,rgba(4,35,58,.9),rgba(4,35,58,.8))}.hbg img{object-position:center}}
+.hcc.hci{padding:0;overflow:hidden;gap:0}.hcc.hci .hcim{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hcc.hci h2{padding:20px 24px 8px}.hcc.hci p{padding:0 24px}.hcc.hci .more{padding:12px 24px 22px}
 .ph1{font-size:clamp(30px,4vw,48px);font-weight:800;margin-bottom:14px}
 .hc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .hcc{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--ice);border-radius:20px;padding:24px;transition:transform .2s,box-shadow .2s}
@@ -321,7 +329,8 @@ nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav
 
 <script>
 {
-const tg={
+const tg={ha1:"Тоза кардани фарши толори тарабхона",ha2:"Офиси равшан бо мизҳои корӣ",ha3:"Чӯтка дар штанга назди фасади шишагӣ",ha4:"Бригада дар либоси корӣ бо таҷҳизот",ha5:"Санҷиш аз рӯи рӯйхат",ha6:"Бригада таҷҳизотро аз мошин мефарорад",
+
 sa1:"Тоза кардани фарши толори тарабхона",sa2:"Бригада дар либоси корӣ фарш ва шишаҳоро мешӯяд",sa3:"Ҳуҷраи холӣ баъд аз таъмир",sa4:"Мағозаи равшан бо пештахта",sa5:"Шустани фасади шишагӣ бо штанга аз замин",ca1:"Коттеҷи муосир",
 oa1:"Офиси равшан бо мизҳои корӣ",oa2:"Мағозаи либос",oa3:"Анбори калон бо фарши тоза",oa4:"Сехи дӯзандагӣ",oa5:"Кабинети дандонпизишкӣ",oa6:"Толори тарабхона",oa7:"Коттеҷи муосир",
 n5:"Объектҳо",n6:"Шустани фасадҳо",more:"Муфассал",
@@ -372,7 +381,8 @@ fh:"Дархост барои ҳисоби нарх",fl1:"Номи шумо",fl2
 fb:"Дархостро ба WhatsApp фиристед",fn:"Дархост дар WhatsApp бо матни тайёр кушода мешавад, танҳо «Фиристодан»-ро пахш кунед.",
 an:"Мо Google Analytics-ро барои омори беноми ташрифҳои сайт истифода мебарем.",ft:"Клининги касбии замонавӣ. Клининги касбии объектҳои тиҷоратӣ дар Душанбе."
 };
-const en={
+const en={ha1:"Mopping a restaurant floor",ha2:"Bright office with desks",ha3:"Brush on a pole at a glass facade",ha4:"Uniformed crew with equipment",ha5:"Checking against a checklist",ha6:"Crew unloading equipment from a van",
+
 sa1:"Mopping a restaurant floor",sa2:"Uniformed team washing floors and glass",sa3:"Empty room after renovation",sa4:"Bright shop with a counter",sa5:"Washing a glass facade with a pole from the ground",ca1:"Modern cottage",
 oa1:"Bright office with desks",oa2:"Clothing store",oa3:"Large warehouse with a clean floor",oa4:"Sewing workshop",oa5:"Dental surgery room",oa6:"Restaurant dining room",oa7:"Modern cottage",
 n5:"Premises",n6:"Facade cleaning",more:"Learn more",
@@ -422,7 +432,8 @@ fh:"Quote request",fl1:"Your name",fl2:"Company",fl3:"Phone",fl4:"Type of premis
 fb:"Send request via WhatsApp",fn:"The request opens in WhatsApp with the text filled in. Just press Send.",
 an:"We use Google Analytics for anonymous website visit statistics.",ft:"Клининги касбии замонавӣ. Professional commercial cleaning in Dushanbe."
 };
-const ar={
+const ar={ha1:"تنظيف أرضية صالة مطعم",ha2:"مكتب مشرق بمكاتب عمل",ha3:"فرشاة على عمود عند واجهة زجاجية",ha4:"فريق بزي العمل مع المعدات",ha5:"التحقق وفق قائمة مراجعة",ha6:"فريق ينزل المعدات من السيارة",
+
 sa1:"تنظيف أرضية صالة مطعم",sa2:"فريق بزي العمل يغسل الأرضيات والزجاج",sa3:"غرفة فارغة بعد الترميم",sa4:"متجر مشرق مع منضدة",sa5:"غسل واجهة زجاجية بعمود من الأرض",ca1:"فيلا حديثة",
 oa1:"مكتب مشرق بمكاتب عمل",oa2:"متجر ملابس",oa3:"مستودع كبير بأرضية نظيفة",oa4:"ورشة خياطة",oa5:"عيادة أسنان",oa6:"صالة مطعم",oa7:"فيلا حديثة",
 n5:"المنشآت",n6:"غسل الواجهات",more:"المزيد",
