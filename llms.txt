@@ -13,6 +13,14 @@
 - Технологическая карта и список работ под каждый объект, ежемесячный отчёт
 - Профессиональная европейская техника (Италия, Германия) и профессиональная химия
 
+## Страницы
+- Услуги: https://shahripok.tj/services/
+- Объекты: https://shahripok.tj/objects/
+- Мойка фасадов: https://shahripok.tj/facade/
+- Почему мы: https://shahripok.tj/why/
+- Как начать: https://shahripok.tj/how/
+- Контакты: https://shahripok.tj/contact/
+
 ## Контакты
 - Сайт: https://shahripok.tj/
 - Телефон и WhatsApp: +992 55 611 2222
