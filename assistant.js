@@ -4,11 +4,11 @@
   const me = document.currentScript;
   const API = (me?.dataset.api || "").replace(/\/$/, "");
   if (!API && !window.SP_ASSISTANT_ASK) return; // без адреса сервера кнопка не появляется
-  const WA = "992556112222", PHONE = "+992 55 611 2222", MAX = 500, KEY = "sp-chat";
+  const WA = "992556112222", PHONE = "+992\u00a055\u00a0611\u00a02222", MAX = 500, KEY = "sp-chat";
 
   const T = {
     ru: {
-      open: "Спросить ИИ", title: "ИИ-ассистент", sub: "Отвечает о клининге «Шахри Пок»", close: "Закрыть чат", send: "Отправить", again: "Начать заново",
+      open: "Спросить ИИ", title: "ИИ-ассистент", sub: "Вопросы о клининге", close: "Закрыть чат", send: "Отправить", again: "Начать заново",
       hi: "Здравствуйте! Я ИИ-ассистент «Шахри Пок». Спросите об услугах, технике или о том, как начать работу. Я могу ошибиться, поэтому цену и условия подтверждает наша команда.",
       ph: "Ваш вопрос", wait: "Ассистент печатает", wa: "Написать команде в WhatsApp",
       priv: "Отвечает ИИ-сервис Anthropic. Не пишите здесь личные данные.",
@@ -20,7 +20,7 @@
       error: `Не получилось ответить. Попробуйте ещё раз или напишите команде в WhatsApp: ${PHONE}.`,
     },
     tg: {
-      open: "Аз ИИ пурсед", title: "Ёрдамчии ИИ", sub: "Дар бораи клининги «Шаҳри Пок» ҷавоб медиҳад", close: "Пӯшидани чат", send: "Фиристодан", again: "Аз нав сар кардан",
+      open: "Аз ИИ пурсед", title: "Ёрдамчии ИИ", sub: "Саволҳо оид ба клининг", close: "Пӯшидани чат", send: "Фиристодан", again: "Аз нав сар кардан",
       hi: "Салом! Ман ёрдамчии зеҳни сунъии (ИИ) «Шаҳри Пок» ҳастам. Дар бораи хизматрасониҳо, техника ё оғози кор пурсед. Ман метавонам хато кунам, барои ҳамин нарх ва шартҳоро дастаи мо тасдиқ мекунад.",
       ph: "Саволи шумо", wait: "Ёрдамчӣ менависад", wa: "Ба дастаи мо дар WhatsApp нависед",
       priv: "Хизмати ИИ-и Anthropic ҷавоб медиҳад. Дар ин ҷо маълумоти шахсӣ нанависед.",
@@ -32,7 +32,7 @@
       error: `Ҷавоб дода натавонистам. Бори дигар кӯшиш кунед ё ба дастаи мо дар WhatsApp нависед: ${PHONE}.`,
     },
     en: {
-      open: "Ask our AI", title: "AI assistant", sub: "Answers about Shahri Pok cleaning", close: "Close chat", send: "Send", again: "Start over",
+      open: "Ask our AI", title: "AI assistant", sub: "Questions about cleaning", close: "Close chat", send: "Send", again: "Start over",
       hi: "Hello! I'm the AI assistant of Shahri Pok. Ask about our services, equipment or how to get started. I can make mistakes, so our team confirms prices and terms.",
       ph: "Your question", wait: "Assistant is typing", wa: "Message our team on WhatsApp",
       priv: "Answers come from Anthropic's AI service. Please don't share personal data here.",
@@ -44,7 +44,7 @@
       error: `I couldn't answer that. Please try again or message our team on WhatsApp: ${PHONE}.`,
     },
     uz: {
-      open: "AIdan soʻrang", title: "AI yordamchi", sub: "Shahri Pok klining xizmati haqida javob beradi", close: "Chatni yopish", send: "Yuborish", again: "Qaytadan boshlash",
+      open: "AIdan soʻrang", title: "AI yordamchi", sub: "Klining haqida savollar", close: "Chatni yopish", send: "Yuborish", again: "Qaytadan boshlash",
       hi: "Assalomu alaykum! Men Shahri Pok kompaniyasining sunʼiy intellekt (AI) yordamchisiman. Xizmatlar, texnika yoki ishni qanday boshlash haqida soʻrang. Men xato qilishim mumkin, shuning uchun narx va shartlarni jamoamiz tasdiqlaydi.",
       ph: "Savolingiz", wait: "Yordamchi yozmoqda", wa: "Jamoamizga WhatsApp orqali yozing",
       priv: "Anthropic AI xizmati javob beradi. Bu yerda shaxsiy maʼlumot yozmang.",
