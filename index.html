@@ -321,7 +321,8 @@ nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav
 @media(max-width:900px){.eqg2>.eqc2{flex-basis:calc((100% - var(--g))/2)}}
 @media(max-width:560px){.eqg2>.eqc2{flex-basis:100%}}
 </style>
-<style>.band,footer{position:relative;isolation:isolate}.dbg{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none}.dbg i{position:fixed;left:50%;top:54%;height:min(72vh,620px,120vw);aspect-ratio:413/640;transform:translate(-50%,-50%);background:url(img/drop_bg.webp?v=a177f5f6) center/contain no-repeat;opacity:.12}@media(max-width:760px){.dbg i{opacity:.1}}@media print{.dbg{display:none}}</style>
+<style>.band,footer{position:relative;isolation:isolate}.dbg{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none}.dbg i{position:fixed;left:50%;top:54%;height:min(72vh,620px,120vw);aspect-ratio:413/640;transform:translate(-50%,-50%);background:url(img/drop_bg.webp?v=27d79f46) center/contain no-repeat;opacity:.24}.dbg.lt i{opacity:.22;filter:brightness(.7) saturate(1.2)}@media print{.dbg{display:none}}</style>
+<script>addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".dbg").forEach(d=>{let e=d.parentElement,c;while(e){c=getComputedStyle(e).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>0)){const L=.2126*m[0]+.7152*m[1]+.0722*m[2];if(L>140)d.classList.add("lt");return}e=e.parentElement}d.classList.add("lt")}))</script>
 </head>
 <body>
 
