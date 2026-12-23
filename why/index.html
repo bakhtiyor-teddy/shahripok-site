@@ -234,10 +234,11 @@ header nav.open .links{display:flex;flex-direction:column;gap:0;position:absolut
 nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav.open .links a[aria-current=page]{box-shadow:none;color:var(--lt)}}
 .hph{position:relative;isolation:isolate;overflow:hidden}
 .hbg{position:absolute;inset:0;z-index:-2}.hbg img{width:100%;height:100%;object-fit:cover;object-position:70% 35%}
-.hph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,35,58,.96) 0%,rgba(4,35,58,.86) 42%,rgba(4,35,58,.5) 100%)}
-[dir=rtl] .hph::after{background:linear-gradient(270deg,rgba(4,35,58,.96) 0%,rgba(4,35,58,.86) 42%,rgba(4,35,58,.5) 100%)}
+.hph{display:flex;flex-direction:column;justify-content:center;min-height:clamp(560px,72vh,740px)}.hph>.w{width:100%}.hph .hg{grid-template-columns:minmax(0,600px)}
+.hph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,35,58,.96) 0%,rgba(4,35,58,.9) 38%,rgba(4,35,58,.5) 56%,rgba(4,35,58,.1) 74%,rgba(4,35,58,0) 100%)}
+[dir=rtl] .hph::after{background:linear-gradient(270deg,rgba(4,35,58,.96) 0%,rgba(4,35,58,.9) 38%,rgba(4,35,58,.5) 56%,rgba(4,35,58,.1) 74%,rgba(4,35,58,0) 100%)}
 [dir=rtl] .hbg img{transform:scaleX(-1)}
-@media(max-width:760px){.hph::after,[dir=rtl] .hph::after{background:linear-gradient(180deg,rgba(4,35,58,.9),rgba(4,35,58,.8))}.hbg img{object-position:center}}
+@media(max-width:760px){.hph{min-height:0;padding-bottom:clamp(250px,68vw,330px)}.hph::after,[dir=rtl] .hph::after{background:linear-gradient(180deg,rgba(4,35,58,.95) 0%,rgba(4,35,58,.9) 48%,rgba(4,35,58,.35) 74%,rgba(4,35,58,0) 100%)}.hbg img{object-position:100% 100%}}
 .hcc.hci{padding:0;overflow:hidden;gap:0}.hcc.hci .hcim{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .hcc.hci h2{padding:20px 24px 8px}.hcc.hci p{padding:0 24px}.hcc.hci .more{padding:12px 24px 22px}
 .ph1{font-size:clamp(30px,4vw,48px);font-weight:800;margin-bottom:14px}
@@ -296,6 +297,10 @@ nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav
 @media(max-width:1000px){.htr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hv2{grid-template-columns:1fr}.hvc img{height:auto;aspect-ratio:16/10}}
 @media(max-width:440px){.htr{grid-template-columns:1fr}}
+.prart{max-width:440px;margin-top:clamp(24px,3vw,40px)}@media(max-width:820px){.prart{margin-inline:auto}}
+.hc5{grid-template-columns:repeat(6,minmax(0,1fr))}.hc5>*{grid-column:span 2}.hc5>:nth-child(n+4){grid-column:span 3}.hc5 .hcc.hci .hcim{aspect-ratio:auto;height:clamp(180px,17vw,230px)}
+@media(max-width:900px){.hc5{grid-template-columns:repeat(2,minmax(0,1fr))}.hc5>*,.hc5>:nth-child(n+4){grid-column:auto}.hc5>:last-child{grid-column:1/-1}}
+@media(max-width:560px){.hc5{grid-template-columns:1fr}.hc5>:last-child{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -347,6 +352,89 @@ nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav
     <div>
       <h2 data-k="ph">Профессиональное, <span>а не бытовое</span></h2>
       <p class="lead" data-k="pp">Мы не убираем бытовыми пылесосами и химией из магазина. На объекте работают только профессиональные клининговые аппараты и профессиональные средства.</p>
+      <div class="prart">
+    <div class="art">
+      <svg class="mx" viewBox="0 0 600 660" role="img" aria-label="Поломоечная машина в разборе: панель, баки, вакуумный мотор, щёточный блок и шасси">
+        <defs>
+          <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#13aebb" stop-opacity=".35"/><stop offset="1" stop-color="#13aebb" stop-opacity="0"/></radialGradient>
+          <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d5b"/><stop offset="1" stop-color="#1d2a35"/></linearGradient>
+          <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe3ec"/><stop offset="1" stop-color="#0c7f8c"/></linearGradient>
+          <linearGradient id="dw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d7a63"/><stop offset="1" stop-color="#4b4a3c"/></linearGradient>
+          <linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd6e2"/><stop offset="1" stop-color="#0a6f7c"/></linearGradient>
+          <clipPath id="t1"><rect x="50" y="150" width="280" height="90" rx="18"/></clipPath>
+          <clipPath id="t2"><rect x="50" y="280" width="280" height="80" rx="16"/></clipPath>
+        </defs>
+        <circle cx="190" cy="390" r="290" fill="url(#gl)"/>
+        <ellipse cx="190" cy="640" rx="190" ry="14" fill="#000" opacity=".35"/>
+        <!-- labels: lines and text, shown when the machine opens -->
+        <g class="lb" stroke="#6fe3ec" stroke-width="1.5" stroke-dasharray="4 5" fill="none" opacity=".8">
+          <path d="M300 78H368"/><path d="M332 198H368"/><path d="M332 322H368"/><path d="M252 428H368"/><path d="M346 518H368"/><path d="M342 594H368"/>
+        </g>
+        <g class="lb" fill="#6fe3ec"><circle cx="372" cy="78" r="5"/><circle cx="372" cy="198" r="5"/><circle cx="372" cy="322" r="5"/><circle cx="372" cy="428" r="5"/><circle cx="372" cy="518" r="5"/><circle cx="372" cy="594" r="5"/></g>
+        <g class="lb tx" fill="#e8f1f4">
+          <text x="386" y="85" data-k="q1">Панель управления</text>
+          <text x="386" y="205" data-k="q2">Бак с раствором</text>
+          <text x="386" y="329" data-k="q3">Бак грязной воды</text>
+          <text x="386" y="435" data-k="q4">Вакуум и фильтр</text>
+          <text x="386" y="525" data-k="q5">Щёточный блок</text>
+          <text x="386" y="601" data-k="q6">Шасси и сквидж</text>
+        </g>
+        <!-- chassis -->
+        <g class="pt" style="--d:0px">
+          <path d="M28 598q162 34 324 0" stroke="url(#sc)" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <rect x="40" y="570" width="300" height="36" rx="10" fill="url(#bd)"/>
+          <rect x="48" y="570" width="284" height="5" rx="2.5" fill="#5d7584"/>
+          <circle cx="82" cy="612" r="22" fill="#0f161c" stroke="#3d5160" stroke-width="4"/><circle cx="82" cy="612" r="7" fill="#6b7f8c"/>
+          <circle cx="298" cy="612" r="22" fill="#0f161c" stroke="#3d5160" stroke-width="4"/><circle cx="298" cy="612" r="7" fill="#6b7f8c"/>
+        </g>
+        <!-- brush deck -->
+        <g class="pt" style="--d:30px">
+          <ellipse cx="130" cy="540" rx="64" ry="11" fill="#13aebb"/><ellipse cx="250" cy="540" rx="64" ry="11" fill="#13aebb"/>
+          <path d="M72 540h116M192 540h116" stroke="#0a6f7c" stroke-width="3" stroke-dasharray="2 4"/>
+          <path d="M50 492h280a16 16 0 0 1 16 16v24H34v-24a16 16 0 0 1 16-16Z" fill="url(#bd)"/>
+          <rect x="44" y="492" width="292" height="5" rx="2.5" fill="#5d7584"/>
+          <rect x="160" y="508" width="60" height="10" rx="5" fill="#13aebb"/>
+        </g>
+        <!-- vacuum motor and filter -->
+        <g class="pt" style="--d:65px">
+          <rect x="130" y="402" width="120" height="50" rx="8" fill="url(#bd)"/>
+          <ellipse cx="190" cy="402" rx="60" ry="12" fill="#5d7584"/>
+          <circle cx="190" cy="428" r="19" fill="#0f161c" stroke="#13aebb" stroke-width="2.5"/>
+          <path d="M190 428l0-15M190 428l13 7M190 428l-13 7M190 428l13-7M190 428l-13-7M190 428l0 15" stroke="#6fe3ec" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="190" cy="428" r="4" fill="#e8f1f4"/>
+        </g>
+        <!-- recovery tank -->
+        <g class="pt" style="--d:100px">
+          <rect x="50" y="280" width="280" height="80" rx="16" fill="#2b3a46"/>
+          <g clip-path="url(#t2)"><path d="M50 324q35-7 70 0t70 0 70 0 70 0V360H50Z" fill="url(#dw)" opacity=".9"/></g>
+          <rect x="50" y="280" width="280" height="80" rx="16" fill="none" stroke="#5d7584" stroke-width="3"/>
+          <rect x="62" y="286" width="256" height="5" rx="2.5" fill="#6b8696" opacity=".7"/>
+          <path d="M330 300c22 0 26 14 26 30" stroke="#5d7584" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- solution tank -->
+        <g class="pt" style="--d:140px">
+          <rect x="50" y="150" width="280" height="90" rx="18" fill="#103b50"/>
+          <g clip-path="url(#t1)">
+            <path class="wv" d="M30 186q30-8 60 0t60 0 60 0 60 0 60 0 60 0V240H30Z" fill="url(#wa)" opacity=".9"/>
+            <circle cx="110" cy="212" r="4" fill="#fff" opacity=".5"/><circle cx="128" cy="224" r="3" fill="#fff" opacity=".4"/><circle cx="262" cy="206" r="5" fill="#fff" opacity=".45"/>
+          </g>
+          <rect x="50" y="150" width="280" height="90" rx="18" fill="none" stroke="#4fd6e2" stroke-width="3" opacity=".8"/>
+          <path d="M70 162q-8 30 0 64" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/>
+          <rect x="166" y="140" width="48" height="12" rx="5" fill="#5d7584"/>
+        </g>
+        <!-- console -->
+        <g class="pt" style="--d:180px">
+          <path d="M292 72C326 62 344 40 352 22" stroke="#5d7584" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M70 110L94 54Q99 40 114 40H266Q281 40 286 54L310 110Z" fill="url(#bd)"/>
+          <path d="M100 48H280" stroke="#6b8696" stroke-width="4" stroke-linecap="round"/>
+          <rect x="140" y="58" width="100" height="34" rx="6" fill="#06212f" stroke="#13aebb" stroke-width="2"/>
+          <path d="M152 70h40M152 80h64" stroke="#6fe3ec" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="114" cy="92" r="6" fill="#13aebb"/><circle cx="266" cy="92" r="6" fill="#4b5d6a"/>
+        </g>
+      </svg>
+      <p class="cap" data-k="cap">Так устроена поломоечная машина, с которой работает бригада: моет пол раствором, оттирает щётками и сразу собирает грязную воду.</p>
+    </div>
+      </div>
     </div>
     <div class="pl">
       <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 30h22a4 4 0 0 0 4-4v-6H12l-4 10Z"/><circle cx="12" cy="33" r="3"/><circle cx="28" cy="33" r="3"/><path d="M20 20V6h8"/></svg><b data-k="p1a">Клининговые аппараты</b><p data-k="p1b">Поломоечные машины, промышленные пылесосы, экстракторы для химчистки, а не бытовая техника.</p></div>
