@@ -438,6 +438,13 @@ a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
 .xm #xsn{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 @media(max-width:760px){.xm .xt1{display:none}.xt svg{--w:46px}.xt svg:nth-child(3){display:none}}
 @media (prefers-reduced-motion:reduce){.xg i,.xt svg,.xt .xl circle,.xt .xs{animation:none}.xm #xsn{display:none}}
+
+#wsn{display:none}
+.wx #wsn{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.wxc{display:none;margin-top:6px;font-size:12px;color:#7f97a5}
+.wxc a{color:inherit}
+.wxa .wxc{display:block}
+@media (prefers-reduced-motion:reduce){.wx #wsn{display:none}}
 </style>
 <style>.band,footer{position:relative;isolation:isolate}.dbg{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none}.dbg i{position:fixed;left:50%;top:54%;height:min(72vh,620px,120vw);aspect-ratio:413/640;transform:translate(-50%,-50%);background:url(../img/drop_bg.webp?v=25d9d821) center/contain no-repeat;opacity:.24}.dbg.lt i{opacity:.22;filter:brightness(.7) saturate(1.2)}@media print{.dbg{display:none}}</style>
 <script>addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".dbg").forEach(d=>{let e=d.parentElement,c;while(e){c=getComputedStyle(e).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>0)){const L=.2126*m[0]+.7152*m[1]+.0722*m[2];if(L>140)d.classList.add("lt");return}e=e.parentElement}d.classList.add("lt")}))</script>
@@ -626,7 +633,7 @@ a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
   </div>
   <nav class="w ftn" aria-label="Страницы" data-kl="al_pages"><a href="../services/" data-k="n1">Услуги</a><a href="../objects/" data-k="n5">Объекты</a><a href="../facade/" data-k="n6">Мойка фасадов</a><a href="../ozone/" data-k="n7">Озонирование</a><a href="../why/" data-k="n2">Почему мы</a><a href="../how/" data-k="n3">Как начать</a><a href="../contact/" data-k="n4">Контакты</a></nav>
   <p class="w an" data-k="an">Мы используем Google Analytics для обезличенной статистики посещений сайта.</p>
-</footer>
+<p class="wxc"><b>Данные о погоде</b>: <a href="https://www.met.no/en" rel="noopener" target="_blank">MET Norway</a></p></footer>
 
 <script>
 {
@@ -864,6 +871,54 @@ function t(){if(!run)return;x.clearRect(0,0,W,H);for(var i=0;i<f.length;i++){var
  var s=p.s.width;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=.85;x.drawImage(p.s,-s/2,-s/2);x.restore()}
  requestAnimationFrame(t)}
 requestAnimationFrame(t);
+})();
+</script>
+<canvas id="wsn" aria-hidden="true"></canvas>
+<script>
+(function(){
+var qs=location.search,g=function(k){var m=qs.match(new RegExp('[?&]'+k+'=([^&]+)'));return m?decodeURIComponent(m[1]):null};
+var xd=g('xdate'),now=xd?new Date(xd+(/T/.test(xd)?'+05:00':'T12:00+05:00')):new Date();
+if(now<new Date('2027-01-14T19:00:00Z'))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('wsn');if(!c||!c.getContext)return;
+var m=new Date(now.getTime()+5*3600e3).getUTCMonth(),season=m<2||m==11?'winter':m<5?'spring':m<8?'summer':'autumn';
+var d=document.documentElement;
+function start(kind){
+ d.classList.add('wx');var x=c.getContext('2d'),mob=innerWidth<760,dpr=Math.min(devicePixelRatio||1,1.5),W,H,P=[];
+ function sz(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}sz();addEventListener('resize',sz);
+ var R=Math.random,cfg={
+  snow:{n:mob?34:70},rain:{n:mob?45:90},winter:{n:mob?10:18},spring:{n:mob?10:18},summer:{n:mob?10:16},autumn:{n:mob?9:16}}[kind];
+ function spr(f){var o=document.createElement('canvas');o.width=o.height=32;var q=o.getContext('2d');q.translate(16,16);f(q);return o}
+ var sp={snow:[spr(function(q){q.fillStyle='#eefbff';q.shadowColor='rgba(4,35,58,.35)';q.shadowBlur=2;q.beginPath();q.arc(0,0,2,0,7);q.fill()}),
+   spr(function(q){q.strokeStyle='#eefbff';q.shadowColor='rgba(4,35,58,.35)';q.shadowBlur=2;q.lineWidth=1.2;for(var i=0;i<6;i++){q.rotate(Math.PI/3);q.beginPath();q.moveTo(0,0);q.lineTo(0,-6);q.stroke()}})],
+  spring:['#ffd1dc','#ffffff','#ffb3c6'].map(function(col){return spr(function(q){q.fillStyle=col;q.shadowColor='rgba(4,35,58,.25)';q.shadowBlur=2;q.beginPath();q.ellipse(0,0,6,3.6,0,0,7);q.fill()})}),
+  autumn:['#e8892b','#d9622b','#f2b33d','#a8642a'].map(function(col){return spr(function(q){q.fillStyle=col;q.shadowColor='rgba(4,35,58,.25)';q.shadowBlur=2;q.beginPath();q.moveTo(0,-9);q.quadraticCurveTo(8,-2,0,9);q.quadraticCurveTo(-8,-2,0,-9);q.fill();q.strokeStyle='rgba(90,40,10,.5)';q.lineWidth=.8;q.beginPath();q.moveTo(0,-8);q.lineTo(0,8);q.stroke()})}),
+  summer:[spr(function(q){var gr=q.createRadialGradient(0,0,0,0,0,12);gr.addColorStop(0,'rgba(255,214,90,.7)');gr.addColorStop(1,'rgba(255,214,90,0)');q.fillStyle=gr;q.beginPath();q.arc(0,0,12,0,7);q.fill()})],
+  winter:[spr(function(q){q.fillStyle='rgba(255,255,255,.95)';q.shadowColor='#5ad7ff';q.shadowBlur=6;q.beginPath();for(var i=0;i<4;i++){q.rotate(Math.PI/2);q.moveTo(0,0);q.lineTo(1.4,-1.4);q.lineTo(0,-7);q.lineTo(-1.4,-1.4)}q.fill()})]};
+ for(var i=0;i<cfg.n;i++)P.push({x:R()*W,y:R()*H,v:R(),a:R()*6,r:R()*6,t:R()*6,s:(sp[kind]||[0])[i%((sp[kind]||[0]).length)]});
+ var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(f)});
+ function f(){if(!run)return;x.clearRect(0,0,W,H);
+  for(var i=0;i<P.length;i++){var p=P[i];
+   if(kind=='rain'){p.y+=9+p.v*6;p.x-=2.2;if(p.y>H){p.y=-20;p.x=R()*(W+200)}x.strokeStyle='rgba(23,180,196,'+(.25+p.v*.3)+')';x.lineWidth=1.2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+3.5,p.y-14-p.v*8);x.stroke();continue}
+   if(kind=='winter'||kind=='summer'){p.t+=.02+p.v*.02;var al=kind=='winter'?Math.max(0,Math.sin(p.t))*.9:.35+Math.sin(p.t)*.25;
+    if(kind=='summer'){p.y-=.25+p.v*.3;p.x+=Math.sin(p.t*.7)*.3;if(p.y<-20){p.y=H+20;p.x=R()*W}}else if(al<.02&&R()<.03){p.x=R()*W;p.y=R()*H}
+    var sc=kind=='summer'?1+p.v*1.5:.6+p.v*.8;x.globalAlpha=al;x.drawImage(p.s,p.x-16*sc,p.y-16*sc,32*sc,32*sc);x.globalAlpha=1;continue}
+   var sp2=kind=='snow'?.5+p.v*1.1:.6+p.v*.9;p.y+=sp2;p.a+=.012;p.x+=Math.sin(p.a)*(kind=='snow'?.5:1.1);p.r+=kind=='snow'?.01:.03;
+   if(p.y>H+20){p.y=-20;p.x=R()*W}if(p.x>W+20)p.x=-20;if(p.x<-20)p.x=W+20;
+   var s2=kind=='snow'?(p.v>.7?1.2:.8):.8+p.v*.6;x.save();x.translate(p.x,p.y);x.rotate(p.r);if(kind!='snow')x.scale(1,Math.cos(p.a*2)*.5+.6);x.globalAlpha=.85;x.drawImage(p.s,-16*s2,-16*s2,32*s2,32*s2);x.restore()}
+  requestAnimationFrame(f)}
+ requestAnimationFrame(f)}
+function fromSym(s){s=s||'';return /snow|sleet/.test(s)?'snow':/rain|drizzle|thunder|showers/.test(s)?'rain':null}
+function credit(){d.classList.add('wxa');var L={ru:'Данные о погоде',tg:'Маълумоти обу ҳаво',en:'Weather data',uz:'Ob-havo maʼlumotlari'};
+ function up(){var e=document.querySelector('.wxc b');if(e)e.textContent=L[d.lang]||L.ru}up();new MutationObserver(up).observe(d,{attributes:true,attributeFilter:['lang']})}
+var wx=g('wx');if(wx){start(wx=='clear'?season:wx);return}
+if(g('wxfail')){start(season);return}
+try{var k='spwx',cch=JSON.parse(localStorage.getItem(k)||'null');if(cch&&cch.e>Date.now()){var kk=fromSym(cch.s);credit();start(kk||season);return}}catch(e){}
+var done=false,to=setTimeout(function(){if(!done){done=true;start(season)}},4000);
+fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=38.5598&lon=68.787').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+ var ts=j.properties.timeseries,s=null;for(var i=0;i<ts.length&&i<3&&!s;i++){var dd=ts[i].data;s=(dd.next_1_hours||dd.next_6_hours||{}).summary;s=s&&s.symbol_code}
+ try{localStorage.setItem('spwx',JSON.stringify({s:s,e:Date.now()+3600e3}))}catch(e){}
+ if(done)return;done=true;clearTimeout(to);credit();start(fromSym(s)||season)}).catch(function(){if(!done){done=true;clearTimeout(to);start(season)}});
 })();
 </script>
 </body>
