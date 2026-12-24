@@ -394,10 +394,12 @@ a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
 .w3fx{display:none}
 .anim .w3fx{display:block;position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none;transform:translateZ(32px)}
 .w3fx .f{position:absolute;inset:0;background:linear-gradient(160deg,rgba(236,247,251,.8),rgba(214,236,244,.66));
- -webkit-backdrop-filter:blur(7px) saturate(.5);backdrop-filter:blur(7px) saturate(.5);animation:sqf 1.3s cubic-bezier(.55,.1,.35,1) .5s forwards}
+ -webkit-backdrop-filter:blur(7px) saturate(.5);backdrop-filter:blur(7px) saturate(.5)}
+.w3fx.go .f{animation:sqf 1.3s cubic-bezier(.55,.1,.35,1) .3s forwards}
 .w3fx .k{position:absolute;top:-8%;bottom:-8%;left:-24px;width:18px;border-radius:9px;transform:rotate(7deg);
  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95) 45%,#17b4c4 55%,rgba(23,180,196,0));
- box-shadow:0 0 18px rgba(255,255,255,.9),0 0 34px rgba(23,180,196,.45);animation:sqb 1.3s cubic-bezier(.55,.1,.35,1) .5s forwards}
+ box-shadow:0 0 18px rgba(255,255,255,.9),0 0 34px rgba(23,180,196,.45)}
+.w3fx.go .k{animation:sqb 1.3s cubic-bezier(.55,.1,.35,1) .3s forwards}
 .w3fx b{position:absolute;top:-20%;bottom:-20%;left:0;width:30%;transform:translateX(-150%) skewX(-18deg);
  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));animation:wsh 4.5s ease-in-out 2.2s infinite}
 @keyframes wsh{0%,55%{transform:translateX(-150%) skewX(-18deg)}80%,100%{transform:translateX(420%) skewX(-18deg)}}
@@ -802,6 +804,7 @@ document.querySelectorAll('.btn').forEach(function(b,k){b.style.setProperty('--s
 document.addEventListener('pointerdown',function(ev){var b=ev.target.closest&&ev.target.closest('.btn,.fq summary');if(!b)return;
  var r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';
  s.style.left=(ev.clientX-r.left)+'px';s.style.top=(ev.clientY-r.top)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650)},{passive:true});
+document.querySelectorAll('.w3fx').forEach(function(x){io.observe(x)});
 document.querySelectorAll('.steps').forEach(function(o){
  o.querySelectorAll('li').forEach(function(li,k){li.style.setProperty('--i',k)});
  var so=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.classList.add('go');so.disconnect()}},{threshold:.25});so.observe(o)});
