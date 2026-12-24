@@ -428,7 +428,7 @@ a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
 @keyframes xbl{0%,100%{opacity:1;box-shadow:0 0 8px 2px currentColor}50%{opacity:.3;box-shadow:none}}
 .xt .xl circle{animation-name:xbt}
 @keyframes xbt{0%,100%{opacity:1}50%{opacity:.25}}
-.xm .xt1{bottom:10px;opacity:.95}
+.xm .xt1{bottom:10px;z-index:-1}
 .xm .xt{display:flex;gap:6px;align-items:flex-end;position:absolute;right:max(3vw,10px);bottom:0;z-index:0;pointer-events:none}
 .xt svg{width:var(--w,64px);height:auto;transform-origin:50% 100%;animation:xsw 4s ease-in-out infinite;animation-delay:var(--d,0s)}
 .xt .xl circle{animation:xbl 1.2s ease-in-out infinite}
@@ -438,7 +438,7 @@ a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
 @keyframes xst{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 2px #ffd34d)}50%{transform:scale(1.25) rotate(20deg);filter:drop-shadow(0 0 7px #ffd34d)}}
 .xm #xsn{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 @media(max-width:760px){.xm .xt1{display:none}.xt svg{--w:46px}.xt svg:nth-child(3){display:none}}
-@media (prefers-reduced-motion:reduce){.xg circle,.xt svg,.xt .xl circle,.xt .xs{animation:none}.xm #xsn{display:none}}
+@media (prefers-reduced-motion:reduce){.xg i,.xt svg,.xt .xl circle,.xt .xs{animation:none}.xm #xsn{display:none}}
 </style>
 <style>.band,footer{position:relative;isolation:isolate}.dbg{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none}.dbg i{position:fixed;left:50%;top:54%;height:min(72vh,620px,120vw);aspect-ratio:413/640;transform:translate(-50%,-50%);background:url(img/drop_bg.webp?v=25d9d821) center/contain no-repeat;opacity:.24}.dbg.lt i{opacity:.22;filter:brightness(.7) saturate(1.2)}@media print{.dbg{display:none}}</style>
 <script>addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".dbg").forEach(d=>{let e=d.parentElement,c;while(e){c=getComputedStyle(e).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>0)){const L=.2126*m[0]+.7152*m[1]+.0722*m[2];if(L>140)d.classList.add("lt");return}e=e.parentElement}d.classList.add("lt")}))</script>
