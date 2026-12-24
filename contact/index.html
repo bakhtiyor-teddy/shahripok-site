@@ -785,7 +785,7 @@ function start(kind){
  d.classList.add('wx');var x=c.getContext('2d'),mob=innerWidth<760,dpr=Math.min(devicePixelRatio||1,1.5),W,H,P=[];
  function sz(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}sz();addEventListener('resize',sz);
  var R=Math.random,cfg={
-  snow:{n:mob?34:70},rain:{n:mob?45:90},winter:{n:mob?10:18},spring:{n:mob?10:18},summer:{n:mob?10:16},autumn:{n:mob?9:16}}[kind];
+  snow:{n:mob?34:70},rain:{n:mob?45:90},winter:{n:mob?22:44},spring:{n:mob?14:26},summer:{n:mob?14:24},autumn:{n:mob?12:22}}[kind];
  function spr(f){var o=document.createElement('canvas');o.width=o.height=32;var q=o.getContext('2d');q.translate(16,16);f(q);return o}
  var sp={snow:[spr(function(q){q.fillStyle='#eefbff';q.shadowColor='rgba(4,35,58,.35)';q.shadowBlur=2;q.beginPath();q.arc(0,0,2,0,7);q.fill()}),
    spr(function(q){q.strokeStyle='#eefbff';q.shadowColor='rgba(4,35,58,.35)';q.shadowBlur=2;q.lineWidth=1.2;for(var i=0;i<6;i++){q.rotate(Math.PI/3);q.beginPath();q.moveTo(0,0);q.lineTo(0,-6);q.stroke()}})],
@@ -797,10 +797,10 @@ function start(kind){
  var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(f)});
  function f(){if(!run)return;x.clearRect(0,0,W,H);
   for(var i=0;i<P.length;i++){var p=P[i];
-   if(kind=='rain'){p.y+=9+p.v*6;p.x-=2.2;if(p.y>H){p.y=-20;p.x=R()*(W+200)}x.strokeStyle='rgba(23,180,196,'+(.25+p.v*.3)+')';x.lineWidth=1.2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+3.5,p.y-14-p.v*8);x.stroke();continue}
+   if(kind=='rain'){p.y+=9+p.v*6;p.x-=2.2;if(p.y>H){p.y=-20;p.x=R()*(W+200)}x.strokeStyle=(i%2?'rgba(160,222,234,':'rgba(23,180,196,')+(.35+p.v*.35)+')';x.lineWidth=1.2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+3.5,p.y-14-p.v*8);x.stroke();continue}
    if(kind=='winter'||kind=='summer'){p.t+=.02+p.v*.02;var al=kind=='winter'?Math.max(0,Math.sin(p.t))*.9:.35+Math.sin(p.t)*.25;
     if(kind=='summer'){p.y-=.25+p.v*.3;p.x+=Math.sin(p.t*.7)*.3;if(p.y<-20){p.y=H+20;p.x=R()*W}}else if(al<.02&&R()<.03){p.x=R()*W;p.y=R()*H}
-    var sc=kind=='summer'?1+p.v*1.5:.6+p.v*.8;x.globalAlpha=al;x.drawImage(p.s,p.x-16*sc,p.y-16*sc,32*sc,32*sc);x.globalAlpha=1;continue}
+    var sc=kind=='summer'?1+p.v*1.5:.8+p.v*1;x.globalAlpha=al;x.drawImage(p.s,p.x-16*sc,p.y-16*sc,32*sc,32*sc);x.globalAlpha=1;continue}
    var sp2=kind=='snow'?.5+p.v*1.1:.6+p.v*.9;p.y+=sp2;p.a+=.012;p.x+=Math.sin(p.a)*(kind=='snow'?.5:1.1);p.r+=kind=='snow'?.01:.03;
    if(p.y>H+20){p.y=-20;p.x=R()*W}if(p.x>W+20)p.x=-20;if(p.x<-20)p.x=W+20;
    var s2=kind=='snow'?(p.v>.7?1.2:.8):.8+p.v*.6;x.save();x.translate(p.x,p.y);x.rotate(p.r);if(kind!='snow')x.scale(1,Math.cos(p.a*2)*.5+.6);x.globalAlpha=.85;x.drawImage(p.s,-16*s2,-16*s2,32*s2,32*s2);x.restore()}
