@@ -319,6 +319,44 @@ nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav
 .eqx[open] summary::after{transform:rotate(225deg) translate(-2px,0)}.eqx ul{margin-top:8px}
 @media(max-width:900px){.eqg2>.eqc2{flex-basis:calc((100% - var(--g))/2)}}
 @media(max-width:560px){.eqg2>.eqc2{flex-basis:100%}}
+
+.sq{position:relative;display:block;overflow:hidden}
+.sq-svi{border-radius:14px}
+.sq>img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
+.sq-f,.sq-b{display:none}
+.anim .sq-f{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(160deg,rgba(236,247,251,.78),rgba(214,236,244,.64));
+ -webkit-backdrop-filter:blur(7px) saturate(.5);backdrop-filter:blur(7px) saturate(.5)}
+.anim .sq-f::before{content:"";position:absolute;inset:0;opacity:.55;
+ background:radial-gradient(circle at 18% 30%,rgba(255,255,255,.9) 0 2px,transparent 3px),
+  radial-gradient(circle at 62% 70%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),
+  radial-gradient(circle at 80% 22%,rgba(255,255,255,.8) 0 2px,transparent 3px),
+  radial-gradient(circle at 38% 84%,rgba(255,255,255,.7) 0 1.5px,transparent 2.5px);background-size:90px 70px}
+.anim .sq-b{display:block;position:absolute;top:-8%;bottom:-8%;left:-24px;width:18px;z-index:2;pointer-events:none;
+ border-radius:9px;transform:rotate(7deg);
+ background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95) 45%,#17b4c4 55%,rgba(23,180,196,0));
+ box-shadow:0 0 18px rgba(255,255,255,.9),0 0 34px rgba(23,180,196,.45)}
+.anim .sq.go .sq-f{animation:sqf 1.15s cubic-bezier(.55,.1,.35,1) forwards}
+.anim .sq.go .sq-b{animation:sqb 1.15s cubic-bezier(.55,.1,.35,1) forwards}
+.anim .sq.dn .sq-f,.anim .sq.dn .sq-b{display:none}
+@keyframes sqf{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes sqb{0%{left:-24px;opacity:1}88%{opacity:1}100%{left:calc(100% + 6px);opacity:0}}
+.bub{position:absolute;inset:0 0 0 42%;z-index:0;pointer-events:none;overflow:hidden}
+.hph>.w{position:relative;z-index:1}
+.bub i{position:absolute;bottom:-90px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+ background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75) 0 9%,rgba(255,255,255,.12) 26%,rgba(23,180,196,.14) 62%,rgba(255,255,255,.4) 72%,rgba(255,255,255,0) 74%);
+ box-shadow:inset 0 0 10px rgba(255,255,255,.35);opacity:0;animation:bub var(--d) linear var(--l) infinite}
+@keyframes bub{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}10%{opacity:.85}
+ 50%{transform:translate3d(var(--dx),-48vh,0) scale(1)}85%{opacity:.7}
+ 100%{transform:translate3d(calc(var(--dx)*-1),-92vh,0) scale(1.1);opacity:0}}
+.hbg img{animation:kb 22s ease-in-out infinite alternate;transform-origin:70% 60%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+@media (max-width:760px){.bub{inset:45% 0 0 0}.bub i:nth-child(n+7){display:none}}
+.tlt{transform-style:preserve-3d;will-change:transform}
+@media (prefers-reduced-motion:reduce){
+ .anim .sq-f,.anim .sq-b,.bub{display:none!important}
+ .hbg img{animation:none}.sq>img{transition:none}a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:none}}
 </style>
 <style>.band,footer{position:relative;isolation:isolate}.dbg{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none}.dbg i{position:fixed;left:50%;top:54%;height:min(72vh,620px,120vw);aspect-ratio:413/640;transform:translate(-50%,-50%);background:url(../img/drop_bg.webp?v=25d9d821) center/contain no-repeat;opacity:.24}.dbg.lt i{opacity:.22;filter:brightness(.7) saturate(1.2)}@media print{.dbg{display:none}}</style>
 <script>addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".dbg").forEach(d=>{let e=d.parentElement,c;while(e){c=getComputedStyle(e).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>0)){const L=.2126*m[0]+.7152*m[1]+.0722*m[2];if(L>140)d.classList.add("lt");return}e=e.parentElement}d.classList.add("lt")}))</script>
@@ -354,14 +392,14 @@ nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav
     <h1 class="ph1" data-k="sh">Наши услуги</h1>
     <p class="lead" data-k="sp">Регулярная работа по договору и разовые задачи, когда объект нужно привести в порядок к сроку.</p>
     <div class="sv">
-      <div class="main svm"><img class="svi" src="../img/services/1_regular.webp?v=7156add6" width="1080" height="720" loading="lazy" decoding="async" alt="Уборка пола в зале ресторана" data-ka="sa1"><div><h3 data-k="m1">Регулярная уборка</h3><p data-k="m2">Постоянная бригада по графику: до начала рабочего дня, в течение дня или после закрытия.</p></div><span class="tag" data-k="m3">Основная услуга</span></div>
-      <div class="s sps"><img class="svi" src="../img/services/2_deep.webp?v=ccc31d52" width="1080" height="720" loading="lazy" decoding="async" alt="Бригада в униформе моет пол и стёкла" data-ka="sa2"><div class="st"><h3 data-k="s1a">Генеральная уборка</h3><p data-k="s1b">Машинная мойка полов, химчистка ковролина и мягкой мебели, мойка остекления. Раз в квартал или по необходимости.</p></div></div>
-      <div class="s sps"><img class="svi" src="../img/services/3_renovation.webp?v=90197531" width="1080" height="720" loading="lazy" decoding="async" alt="Пустая комната после ремонта" data-ka="sa3"><div class="st"><h3 data-k="s2a">После ремонта</h3><p data-k="s2b">Строительная пыль оседает неделю, обычной уборкой её не убрать. Снимаем следы краски, клея и скотча, остатки строительных смесей.</p></div></div>
-      <div class="s sps"><img class="svi" src="../img/services/4_opening.webp?v=6a0b67e5" width="1080" height="720" loading="lazy" decoding="async" alt="Светлый магазин с прилавком" data-ka="sa4"><div class="st"><h3 data-k="s3a">Подготовка к открытию</h3><p data-k="s3b">Объект должен быть готов к дате. Последний этап берём на себя.</p></div></div>
-      <div class="s sps"><img class="svi" src="../img/services/5_oneoff.webp?v=aa75a694" width="1080" height="720" loading="lazy" decoding="async" alt="Мойка стеклянного фасада штангой с земли" data-ka="sa5"><div class="st"><h3 data-k="s4a">Разовые работы</h3><p data-k="s4b">Когда нужно выполнить конкретную задачу, например, помыть витрину или фасад.</p></div></div>
+      <div class="main svm"><span class="sq sq-svi"><img class="svi" src="../img/services/1_regular.webp?v=7156add6" width="1080" height="720" loading="lazy" decoding="async" alt="Уборка пола в зале ресторана" data-ka="sa1"><span class="sq-f" aria-hidden="true"></span><span class="sq-b" aria-hidden="true"></span></span><div><h3 data-k="m1">Регулярная уборка</h3><p data-k="m2">Постоянная бригада по графику: до начала рабочего дня, в течение дня или после закрытия.</p></div><span class="tag" data-k="m3">Основная услуга</span></div>
+      <div class="s sps"><span class="sq sq-svi"><img class="svi" src="../img/services/2_deep.webp?v=ccc31d52" width="1080" height="720" loading="lazy" decoding="async" alt="Бригада в униформе моет пол и стёкла" data-ka="sa2"><span class="sq-f" aria-hidden="true"></span><span class="sq-b" aria-hidden="true"></span></span><div class="st"><h3 data-k="s1a">Генеральная уборка</h3><p data-k="s1b">Машинная мойка полов, химчистка ковролина и мягкой мебели, мойка остекления. Раз в квартал или по необходимости.</p></div></div>
+      <div class="s sps"><span class="sq sq-svi"><img class="svi" src="../img/services/3_renovation.webp?v=90197531" width="1080" height="720" loading="lazy" decoding="async" alt="Пустая комната после ремонта" data-ka="sa3"><span class="sq-f" aria-hidden="true"></span><span class="sq-b" aria-hidden="true"></span></span><div class="st"><h3 data-k="s2a">После ремонта</h3><p data-k="s2b">Строительная пыль оседает неделю, обычной уборкой её не убрать. Снимаем следы краски, клея и скотча, остатки строительных смесей.</p></div></div>
+      <div class="s sps"><span class="sq sq-svi"><img class="svi" src="../img/services/4_opening.webp?v=6a0b67e5" width="1080" height="720" loading="lazy" decoding="async" alt="Светлый магазин с прилавком" data-ka="sa4"><span class="sq-f" aria-hidden="true"></span><span class="sq-b" aria-hidden="true"></span></span><div class="st"><h3 data-k="s3a">Подготовка к открытию</h3><p data-k="s3b">Объект должен быть готов к дате. Последний этап берём на себя.</p></div></div>
+      <div class="s sps"><span class="sq sq-svi"><img class="svi" src="../img/services/5_oneoff.webp?v=aa75a694" width="1080" height="720" loading="lazy" decoding="async" alt="Мойка стеклянного фасада штангой с земли" data-ka="sa5"><span class="sq-f" aria-hidden="true"></span><span class="sq-b" aria-hidden="true"></span></span><div class="st"><h3 data-k="s4a">Разовые работы</h3><p data-k="s4b">Когда нужно выполнить конкретную задачу, например, помыть витрину или фасад.</p></div></div>
     </div>
     <div class="cot" id="cottage">
-      <img class="coti" src="../img/services/6_cottage.webp?v=226cb9db" width="1080" height="720" loading="lazy" decoding="async" alt="Современный коттедж" data-ka="ca1">
+      <span class="sq sq-coti"><img class="coti" src="../img/services/6_cottage.webp?v=226cb9db" width="1080" height="720" loading="lazy" decoding="async" alt="Современный коттедж" data-ka="ca1"><span class="sq-f" aria-hidden="true"></span><span class="sq-b" aria-hidden="true"></span></span>
       <div><h3 data-k="ct1">Не только бизнес</h3><p data-k="ct2">Возьмём на обслуживание и ваш дом или коттедж площадью от 200 м².</p><a class="btn b1" href="../contact/" data-k="cta">Рассчитать стоимость</a></div>
     </div>
     <p class="ozlk"><span data-k="ozl">Убираем стойкие запахи: делаем озонирование пустых помещений.</span> <a href="../ozone/" data-k="more">Подробнее</a></p>
@@ -569,6 +607,27 @@ n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{n.clas
 const chk=()=>{n.classList.remove('two');if(innerWidth>=1024&&n.scrollWidth>n.clientWidth+1)n.classList.add('two')};
 chk();addEventListener('resize',chk);document.fonts?.ready.then(chk);n.querySelectorAll('.lang button').forEach(x=>x.addEventListener('click',()=>setTimeout(chk,0)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}});})();
+</script>
+<script>
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm||!('IntersectionObserver' in window))return;
+var d=document.documentElement;d.classList.add('anim');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(!e.isIntersecting)return;var s=e.target;io.unobserve(s);
+ setTimeout(function(){s.classList.add('go');setTimeout(function(){s.classList.add('dn')},1250)},+(s.dataset.dl||0));
+});},{threshold:.35});
+var n=0;document.querySelectorAll('.sq').forEach(function(s){
+ var r=s.getBoundingClientRect();if(r.top<innerHeight){s.dataset.dl=250+(n++%4)*160}io.observe(s)});
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+document.querySelectorAll('.hcc,.hvc,.eqc2,.cot').forEach(function(c){
+ var raf=0;c.classList.add('tlt');c.style.transition='transform .25s ease-out,box-shadow .25s';
+ c.addEventListener('pointermove',function(ev){var b=c.getBoundingClientRect(),
+  x=(ev.clientX-b.left)/b.width-.5,y=(ev.clientY-b.top)/b.height-.5;cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(function(){c.style.transform='perspective(900px) rotateX('+(-y*6).toFixed(2)+'deg) rotateY('+(x*8).toFixed(2)+'deg) translateY(-4px)'})});
+ c.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);c.style.transform=''});
+});
+})();
 </script>
 </body>
 </html>
