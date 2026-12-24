@@ -354,6 +354,43 @@ a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
 @media (max-width:760px){.bub{inset:45% 0 0 0}.bub i:nth-child(n+7){display:none}}
 .tlt{transform-style:preserve-3d;will-change:transform}
+.wfg>.sq-wfi{border-radius:18px;grid-column:span 2}
+.wfg>.sq-wfi:nth-child(-n+2){grid-column:span 3}
+.sq-wfi>.wfi{display:block;border-radius:0}
+@media(max-width:760px){.wfg>.sq-wfi{flex:0 0 84%;scroll-snap-align:center}}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.96)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(4,35,58,.22)}}
+.anim .btn::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:38%;z-index:-1;pointer-events:none;
+ background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
+ transform:translateX(-140%) skewX(-20deg);animation:shn 5.5s ease-in-out var(--sd,0s) infinite}
+@keyframes shn{0%,62%{transform:translateX(-140%) skewX(-20deg)}82%,100%{transform:translateX(330%) skewX(-20deg)}}
+.rip{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;width:12px;height:12px;margin:-6px 0 0 -6px;
+ background:rgba(255,255,255,.55);animation:rip .6s ease-out forwards}
+.fq summary{position:relative;overflow:hidden;border-radius:10px}
+.fq summary .rip{background:rgba(23,180,196,.3)}
+@keyframes rip{to{transform:scale(40);opacity:0}}
+.fq summary::after{transition:transform .3s}
+.fq details[open] summary::after{transform:rotate(180deg)}
+.fq details{transition:box-shadow .2s,transform .2s}
+@media(hover:hover){.fq details:hover{box-shadow:0 8px 20px rgba(4,35,58,.10);transform:translateY(-1px)}}
+.anim .fq details[open] p{animation:fqo .35s ease-out}
+@keyframes fqo{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.anim .steps li::before{transform:scale(0);opacity:0}
+.anim .steps li>*{opacity:0;transform:translateY(10px)}
+.anim .steps li::after{background:linear-gradient(90deg,var(--teal),var(--teal)) 0 0/0% 100% no-repeat,var(--line)}
+.anim .steps.go li::before{animation:spop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.35s) forwards,spul 6s ease-out calc(2.6s + var(--i)*1s) infinite}
+.anim .steps.go li>*{animation:sup .5s ease-out calc(var(--i)*.35s + .15s) forwards}
+.anim .steps.go li::after{animation:sline .4s ease-out calc(var(--i)*.35s + .3s) forwards}
+@keyframes spop{to{transform:scale(1);opacity:1}}
+@keyframes sup{to{opacity:1;transform:none}}
+@keyframes sline{to{background-size:100% 100%,auto}}
+@keyframes spul{0%{box-shadow:0 0 0 0 rgba(23,180,196,.6)}12%{box-shadow:0 0 0 16px rgba(23,180,196,0)}100%{box-shadow:0 0 0 0 rgba(23,180,196,0)}}
+@media(max-width:600px){.anim .steps li::after{background:linear-gradient(180deg,var(--teal),var(--teal)) 0 0/100% 0% no-repeat,var(--line)}
+ @keyframes sline{to{background-size:100% 100%,auto}}}
+@media (prefers-reduced-motion:reduce){.anim .btn::after,.rip{display:none}.btn,.fq details{transition:none}
+ .btn:hover,.btn:active{transform:none}.anim .steps li::before,.anim .steps li>*{opacity:1;transform:none;animation:none!important}}
+
 @media (prefers-reduced-motion:reduce){
  .anim .sq-f,.anim .sq-b,.bub{display:none!important}
  .hbg img{animation:none}.sq>img{transition:none}a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:none}}
@@ -741,6 +778,14 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){
 });},{threshold:.35});
 var n=0;document.querySelectorAll('.sq').forEach(function(s){
  var r=s.getBoundingClientRect();if(r.top<innerHeight){s.dataset.dl=250+(n++%4)*160}io.observe(s)});
+
+document.querySelectorAll('.btn').forEach(function(b,k){b.style.setProperty('--sd',(k*0.9%4.5).toFixed(1)+'s')});
+document.addEventListener('pointerdown',function(ev){var b=ev.target.closest&&ev.target.closest('.btn,.fq summary');if(!b)return;
+ var r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';
+ s.style.left=(ev.clientX-r.left)+'px';s.style.top=(ev.clientY-r.top)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650)},{passive:true});
+document.querySelectorAll('.steps').forEach(function(o){
+ o.querySelectorAll('li').forEach(function(li,k){li.style.setProperty('--i',k)});
+ var so=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.classList.add('go');so.disconnect()}},{threshold:.25});so.observe(o)});
 if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 document.querySelectorAll('.hcc,.hvc,.eqc2,.cot').forEach(function(c){
  var raf=0;c.classList.add('tlt');c.style.transition='transform .25s ease-out,box-shadow .25s';
