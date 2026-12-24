@@ -319,6 +319,44 @@ nav.open .links a{padding:13px 0;border-top:1px solid #0e3a5a;font-size:17px}nav
 .eqx[open] summary::after{transform:rotate(225deg) translate(-2px,0)}.eqx ul{margin-top:8px}
 @media(max-width:900px){.eqg2>.eqc2{flex-basis:calc((100% - var(--g))/2)}}
 @media(max-width:560px){.eqg2>.eqc2{flex-basis:100%}}
+
+.sq{position:relative;display:block;overflow:hidden}
+.sq-svi{border-radius:14px}
+.sq>img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
+.sq-f,.sq-b{display:none}
+.anim .sq-f{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(160deg,rgba(236,247,251,.78),rgba(214,236,244,.64));
+ -webkit-backdrop-filter:blur(7px) saturate(.5);backdrop-filter:blur(7px) saturate(.5)}
+.anim .sq-f::before{content:"";position:absolute;inset:0;opacity:.55;
+ background:radial-gradient(circle at 18% 30%,rgba(255,255,255,.9) 0 2px,transparent 3px),
+  radial-gradient(circle at 62% 70%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),
+  radial-gradient(circle at 80% 22%,rgba(255,255,255,.8) 0 2px,transparent 3px),
+  radial-gradient(circle at 38% 84%,rgba(255,255,255,.7) 0 1.5px,transparent 2.5px);background-size:90px 70px}
+.anim .sq-b{display:block;position:absolute;top:-8%;bottom:-8%;left:-24px;width:18px;z-index:2;pointer-events:none;
+ border-radius:9px;transform:rotate(7deg);
+ background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95) 45%,#17b4c4 55%,rgba(23,180,196,0));
+ box-shadow:0 0 18px rgba(255,255,255,.9),0 0 34px rgba(23,180,196,.45)}
+.anim .sq.go .sq-f{animation:sqf 1.15s cubic-bezier(.55,.1,.35,1) forwards}
+.anim .sq.go .sq-b{animation:sqb 1.15s cubic-bezier(.55,.1,.35,1) forwards}
+.anim .sq.dn .sq-f,.anim .sq.dn .sq-b{display:none}
+@keyframes sqf{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes sqb{0%{left:-24px;opacity:1}88%{opacity:1}100%{left:calc(100% + 6px);opacity:0}}
+.bub{position:absolute;inset:0 0 0 42%;z-index:0;pointer-events:none;overflow:hidden}
+.hph>.w{position:relative;z-index:1}
+.bub i{position:absolute;bottom:-90px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+ background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75) 0 9%,rgba(255,255,255,.12) 26%,rgba(23,180,196,.14) 62%,rgba(255,255,255,.4) 72%,rgba(255,255,255,0) 74%);
+ box-shadow:inset 0 0 10px rgba(255,255,255,.35);opacity:0;animation:bub var(--d) linear var(--l) infinite}
+@keyframes bub{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}10%{opacity:.85}
+ 50%{transform:translate3d(var(--dx),-48vh,0) scale(1)}85%{opacity:.7}
+ 100%{transform:translate3d(calc(var(--dx)*-1),-92vh,0) scale(1.1);opacity:0}}
+.hbg img{animation:kb 22s ease-in-out infinite alternate;transform-origin:70% 60%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+@media (max-width:760px){.bub{inset:45% 0 0 0}.bub i:nth-child(n+7){display:none}}
+.tlt{transform-style:preserve-3d;will-change:transform}
+@media (prefers-reduced-motion:reduce){
+ .anim .sq-f,.anim .sq-b,.bub{display:none!important}
+ .hbg img{animation:none}.sq>img{transition:none}a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:none}}
 </style>
 <style>.faq .fq{max-width:880px;display:grid;gap:12px;margin-top:26px}.fq details{background:var(--ice);border-radius:16px;padding:18px 22px}.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 17px/1.35 Montserrat,sans-serif;color:var(--navy)}.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:"+";flex:none;font-size:24px;line-height:1;color:var(--tealt)}.fq details[open] summary::after{content:"\2212"}.fq p{margin:12px 0 0;color:var(--mut)}@media(max-width:560px){.fq details{padding:16px 18px}.fq summary{font-size:16px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Вы работаете по договору?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Подписываем договор с графиком уборки, списком работ и порядком приёмки. По этому списку принимаем работу и проверяем качество."}}, {"@type": "Question", "name": "Как быстро вы выйдете на объект?", "acceptedAnswer": {"@type": "Answer", "text": "Если бригада свободна, выходим на объект уже на следующий день после подписания договора. Если свободной бригады нет, дату начала согласуем с вами. До договора приезжаем на бесплатный осмотр и присылаем расчёт."}}, {"@type": "Question", "name": "Какую химию вы используете?", "acceptedAnswer": {"@type": "Answer", "text": "Только профессиональную химию, а не бытовые средства из магазина. Средства подбираем под каждое покрытие на вашем объекте: плитку, керамогранит, ламинат, ковролин и другие."}}, {"@type": "Question", "name": "Что входит в регулярную уборку?", "acceptedAnswer": {"@type": "Answer", "text": "Список работ составляем под ваш объект. В технологической карте записано, что делается каждый день, раз в неделю и раз в месяц, какая поверхность чем обрабатывается и как часто. Сверх регулярной уборки можно заказать генеральную уборку, химчистку ковролина и мягкой мебели, мойку окон и фасадов."}}, {"@type": "Question", "name": "Сколько стоит уборка?", "acceptedAnswer": {"@type": "Answer", "text": "Цена зависит от площади, покрытий, графика и списка работ. После осмотра присылаем расчёт с разбивкой: сколько стоит регулярная уборка, сколько каждая дополнительная работа, что входит в цену, а что нет."}}, {"@type": "Question", "name": "Осмотр объекта платный?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, осмотр бесплатный. Приезжаем, смотрим полы и сложные зоны, а после осмотра присылаем расчёт."}}, {"@type": "Question", "name": "Кто отвечает за качество?", "acceptedAnswer": {"@type": "Answer", "text": "На объекте работает супервайзер: ставит задачи бригаде и принимает работу. Уборщики отмечают выполненные зоны прямо на смене с телефона, а в конце месяца вы получаете отчёт: что сделано, где были замечания и что исправлено."}}, {"@type": "Question", "name": "Вы предоставляете расходники для санузлов?", "acceptedAnswer": {"@type": "Answer", "text": "Это решаем по договорённости. Скажите в заявке или на осмотре, что нужно на вашем объекте."}}]}</script>
@@ -595,6 +633,27 @@ n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{n.clas
 const chk=()=>{n.classList.remove('two');if(innerWidth>=1024&&n.scrollWidth>n.clientWidth+1)n.classList.add('two')};
 chk();addEventListener('resize',chk);document.fonts?.ready.then(chk);n.querySelectorAll('.lang button').forEach(x=>x.addEventListener('click',()=>setTimeout(chk,0)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}});})();
+</script>
+<script>
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm||!('IntersectionObserver' in window))return;
+var d=document.documentElement;d.classList.add('anim');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(!e.isIntersecting)return;var s=e.target;io.unobserve(s);
+ setTimeout(function(){s.classList.add('go');setTimeout(function(){s.classList.add('dn')},1250)},+(s.dataset.dl||0));
+});},{threshold:.35});
+var n=0;document.querySelectorAll('.sq').forEach(function(s){
+ var r=s.getBoundingClientRect();if(r.top<innerHeight){s.dataset.dl=250+(n++%4)*160}io.observe(s)});
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+document.querySelectorAll('.hcc,.hvc,.eqc2,.cot').forEach(function(c){
+ var raf=0;c.classList.add('tlt');c.style.transition='transform .25s ease-out,box-shadow .25s';
+ c.addEventListener('pointermove',function(ev){var b=c.getBoundingClientRect(),
+  x=(ev.clientX-b.left)/b.width-.5,y=(ev.clientY-b.top)/b.height-.5;cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(function(){c.style.transform='perspective(900px) rotateX('+(-y*6).toFixed(2)+'deg) rotateY('+(x*8).toFixed(2)+'deg) translateY(-4px)'})});
+ c.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);c.style.transform=''});
+});
+})();
 </script>
 </body>
 </html>
