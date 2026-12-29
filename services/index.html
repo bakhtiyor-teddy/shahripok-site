@@ -827,7 +827,9 @@ window.spFit=fit;fit();
 new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['lang']});
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)});
 if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fit);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fit)}
-addEventListener('load',fit);[400,1200,3000].forEach(function(ms){setTimeout(fit,ms)});
+addEventListener('load',fit);[400,1200,3000,6000].forEach(function(ms){setTimeout(fit,ms)});
+if(window.ResizeObserver){var q=0,ro=new ResizeObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;fit()})});
+ [].forEach.call(document.querySelectorAll('main h1,main h2,main h3'),function(h){ro.observe(h)})}
 })();
 </script>
 </body>
