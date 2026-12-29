@@ -457,6 +457,9 @@ a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
 .wxc a{color:inherit}
 .wxa .wxc{display:block}
 @media (prefers-reduced-motion:reduce){.wx #wsn{display:none}}
+
+@media(max-width:760px){main h1,main h2,main h3{overflow-wrap:break-word}}
+@media(max-width:400px){.ozcase{padding:14px;font-size:15px;overflow-wrap:break-word}}
 </style>
 <style>.faq .fq{max-width:880px;display:grid;gap:12px;margin-top:26px}.fq details{background:var(--ice);border-radius:16px;padding:18px 22px}.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 17px/1.35 Montserrat,sans-serif;color:var(--navy)}.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:"+";flex:none;font-size:24px;line-height:1;color:var(--tealt)}.fq details[open] summary::after{content:"\2212"}.fq p{margin:12px 0 0;color:var(--mut)}@media(max-width:560px){.fq details{padding:16px 18px}.fq summary{font-size:16px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Вы работаете по договору?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Подписываем договор с графиком уборки, списком работ и порядком приёмки. По этому списку принимаем работу и проверяем качество."}}, {"@type": "Question", "name": "Как быстро вы выйдете на объект?", "acceptedAnswer": {"@type": "Answer", "text": "Если бригада свободна, выходим на объект уже на следующий день после подписания договора. Если свободной бригады нет, дату начала согласуем с вами. До договора приезжаем на бесплатный осмотр и присылаем расчёт."}}, {"@type": "Question", "name": "Какую химию вы используете?", "acceptedAnswer": {"@type": "Answer", "text": "Только профессиональную химию, а не бытовые средства из магазина. Средства подбираем под каждое покрытие на вашем объекте: плитку, керамогранит, ламинат, ковролин и другие."}}, {"@type": "Question", "name": "Что входит в регулярную уборку?", "acceptedAnswer": {"@type": "Answer", "text": "Список работ составляем под ваш объект. В технологической карте записано, что делается каждый день, раз в неделю и раз в месяц, какая поверхность чем обрабатывается и как часто. Сверх регулярной уборки можно заказать генеральную уборку, химчистку ковролина и мягкой мебели, мойку окон и фасадов."}}, {"@type": "Question", "name": "Сколько стоит уборка?", "acceptedAnswer": {"@type": "Answer", "text": "Цена зависит от площади, покрытий, графика и списка работ. После осмотра присылаем расчёт с разбивкой: сколько стоит регулярная уборка, сколько каждая дополнительная работа, что входит в цену, а что нет."}}, {"@type": "Question", "name": "Осмотр объекта платный?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, осмотр бесплатный. Приезжаем, смотрим полы и сложные зоны, а после осмотра присылаем расчёт."}}, {"@type": "Question", "name": "Кто отвечает за качество?", "acceptedAnswer": {"@type": "Answer", "text": "На объекте работает супервайзер: ставит задачи бригаде и принимает работу. Уборщики отмечают выполненные зоны прямо на смене с телефона, а в конце месяца вы получаете отчёт: что сделано, где были замечания и что исправлено."}}, {"@type": "Question", "name": "Вы предоставляете расходники для санузлов?", "acceptedAnswer": {"@type": "Answer", "text": "Это решаем по договорённости. Скажите в заявке или на осмотре, что нужно на вашем объекте."}}]}</script>
@@ -837,22 +840,18 @@ fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=38.5598&lo
  if(done)return;done=true;clearTimeout(to);credit();start(fromSym(s)||season)}).catch(function(){if(!done){done=true;clearTimeout(to);start(season)}});
 })();
 </script>
-<script>(function(){if(!/[?&]ovf=1/.test(location.search))return;
-function run(){var out=[],vw=document.documentElement.clientWidth;
-['ru','tg','en','uz'].forEach(function(l){var b=document.getElementById('l-'+l);if(b)b.click();
- var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);var n,seen=0;
- while(n=w.nextNode()){if(!n.nodeValue.trim())continue;var p=n.parentElement;if(!p||p.closest('[aria-hidden=true],script,style,#ovf,svg,select,option'))continue;
-  var cs=getComputedStyle(p);if(cs.display=='none'||cs.visibility=='hidden')continue;
-  var blk=p;while(blk&&getComputedStyle(blk).display.indexOf('inline')==0)blk=blk.parentElement;
-  var br=blk.getBoundingClientRect();if(!br.width)continue;
-  var r=document.createRange();r.selectNodeContents(n);var rs=r.getClientRects();
-  for(var i=0;i<rs.length;i++){var q=rs[i];var over=Math.max(q.right-Math.min(br.right,vw),0-q.left,0);
-   if(over>1){out.push(l+' '+p.tagName+' '+Math.round(over)+'px «'+n.nodeValue.trim().slice(0,40)+'»');break}}}
-});
-var b0=document.getElementById('l-ru');if(b0)b0.click();
-var d=document.createElement('pre');d.id='ovf';d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff;color:#000;font:12px monospace;white-space:pre-wrap;margin:0;padding:6px';
-d.textContent='OVF vw='+vw+' n='+out.length+'\n'+out.join('\n');document.body.appendChild(d);}
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(run,600)});
+<script>
+(function(){var d=document.documentElement,mq=window.matchMedia?matchMedia('(max-width:760px)'):null;
+function fit(){var hs=document.querySelectorAll('main h1,main h2,main h3');
+ for(var i=0;i<hs.length;i++){var h=hs[i];h.style.fontSize='';if(!mq||!mq.matches)continue;
+  var cw=h.clientWidth;if(!cw||h.scrollWidth<=cw+1)continue;
+  var fs=parseFloat(getComputedStyle(h).fontSize),min=Math.max(18,fs*.6),n=0;
+  while(h.scrollWidth>h.clientWidth+1&&fs>min&&n++<60){fs-=.5;h.style.fontSize=fs+'px'}}}
+window.spFit=fit;fit();
+new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['lang']});
+var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);
 })();
-</script></body>
+</script>
+</body>
 </html>
