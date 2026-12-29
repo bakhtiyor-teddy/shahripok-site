@@ -458,6 +458,10 @@ a:hover .sq>img,.eqc2:hover .sq>img,.sq:hover>img{transform:scale(1.05)}
 .wxc a{color:inherit}
 .wxa .wxc{display:block}
 @media (prefers-reduced-motion:reduce){.wx #wsn{display:none}}
+
+@media(max-width:760px){main h1,main h2,main h3{overflow-wrap:break-word}}
+@media(max-width:400px){.ozcase{padding:14px;font-size:15px;overflow-wrap:break-word}}
+@media(max-width:374px){header nav{gap:10px}header .lg img{height:30px}header .lang button{min-width:32px;font-size:12px}}
 </style>
 <style>.band,footer{position:relative;isolation:isolate}.dbg{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none}.dbg i{position:fixed;left:50%;top:54%;height:min(72vh,620px,120vw);aspect-ratio:413/640;transform:translate(-50%,-50%);background:url(img/drop_bg.webp?v=25d9d821) center/contain no-repeat;opacity:.24}.dbg.lt i{opacity:.22;filter:brightness(.7) saturate(1.2)}@media print{.dbg{display:none}}</style>
 <script>addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".dbg").forEach(d=>{let e=d.parentElement,c;while(e){c=getComputedStyle(e).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>0)){const L=.2126*m[0]+.7152*m[1]+.0722*m[2];if(L>140)d.classList.add("lt");return}e=e.parentElement}d.classList.add("lt")}))</script>
@@ -872,6 +876,20 @@ fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=38.5598&lo
  var ts=j.properties.timeseries,s=null;for(var i=0;i<ts.length&&i<3&&!s;i++){var dd=ts[i].data;s=(dd.next_1_hours||dd.next_6_hours||{}).summary;s=s&&s.symbol_code}
  try{localStorage.setItem('spwx',JSON.stringify({s:s,e:Date.now()+3600e3}))}catch(e){}
  if(done)return;done=true;clearTimeout(to);credit();start(fromSym(s)||season)}).catch(function(){if(!done){done=true;clearTimeout(to);start(season)}});
+})();
+</script>
+<script>
+(function(){var d=document.documentElement,mq=window.matchMedia?matchMedia('(max-width:760px)'):null;
+function fit(){var hs=document.querySelectorAll('main h1,main h2,main h3');
+ for(var i=0;i<hs.length;i++){var h=hs[i];h.style.fontSize='';if(!mq||!mq.matches)continue;
+  h.style.overflowWrap='normal';var cw=h.clientWidth;
+  if(cw&&h.scrollWidth>cw+1){var fs=parseFloat(getComputedStyle(h).fontSize),min=Math.max(18,fs*.6),n=0;
+   while(h.scrollWidth>h.clientWidth+1&&fs>min&&n++<60){fs-=.5;h.style.fontSize=fs+'px'}}
+  h.style.overflowWrap=''}}
+window.spFit=fit;fit();
+new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['lang']});
+var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);
 })();
 </script>
 </body>
