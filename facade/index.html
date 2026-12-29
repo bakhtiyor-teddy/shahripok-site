@@ -832,9 +832,10 @@ fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=38.5598&lo
 (function(){var d=document.documentElement,mq=window.matchMedia?matchMedia('(max-width:760px)'):null;
 function fit(){var hs=document.querySelectorAll('main h1,main h2,main h3');
  for(var i=0;i<hs.length;i++){var h=hs[i];h.style.fontSize='';if(!mq||!mq.matches)continue;
-  var cw=h.clientWidth;if(!cw||h.scrollWidth<=cw+1)continue;
-  var fs=parseFloat(getComputedStyle(h).fontSize),min=Math.max(18,fs*.6),n=0;
-  while(h.scrollWidth>h.clientWidth+1&&fs>min&&n++<60){fs-=.5;h.style.fontSize=fs+'px'}}}
+  h.style.overflowWrap='normal';var cw=h.clientWidth;
+  if(cw&&h.scrollWidth>cw+1){var fs=parseFloat(getComputedStyle(h).fontSize),min=Math.max(18,fs*.6),n=0;
+   while(h.scrollWidth>h.clientWidth+1&&fs>min&&n++<60){fs-=.5;h.style.fontSize=fs+'px'}}
+  h.style.overflowWrap=''}}
 window.spFit=fit;fit();
 new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['lang']});
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)});
