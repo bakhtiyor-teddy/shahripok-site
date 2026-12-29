@@ -837,5 +837,22 @@ fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=38.5598&lo
  if(done)return;done=true;clearTimeout(to);credit();start(fromSym(s)||season)}).catch(function(){if(!done){done=true;clearTimeout(to);start(season)}});
 })();
 </script>
-</body>
+<script>(function(){if(!/[?&]ovf=1/.test(location.search))return;
+function run(){var out=[],vw=document.documentElement.clientWidth;
+['ru','tg','en','uz'].forEach(function(l){var b=document.getElementById('l-'+l);if(b)b.click();
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);var n,seen=0;
+ while(n=w.nextNode()){if(!n.nodeValue.trim())continue;var p=n.parentElement;if(!p||p.closest('[aria-hidden=true],script,style,#ovf,svg,select,option'))continue;
+  var cs=getComputedStyle(p);if(cs.display=='none'||cs.visibility=='hidden')continue;
+  var blk=p;while(blk&&getComputedStyle(blk).display.indexOf('inline')==0)blk=blk.parentElement;
+  var br=blk.getBoundingClientRect();if(!br.width)continue;
+  var r=document.createRange();r.selectNodeContents(n);var rs=r.getClientRects();
+  for(var i=0;i<rs.length;i++){var q=rs[i];var over=Math.max(q.right-Math.min(br.right,vw),0-q.left,0);
+   if(over>1){out.push(l+' '+p.tagName+' '+Math.round(over)+'px «'+n.nodeValue.trim().slice(0,40)+'»');break}}}
+});
+var b0=document.getElementById('l-ru');if(b0)b0.click();
+var d=document.createElement('pre');d.id='ovf';d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff;color:#000;font:12px monospace;white-space:pre-wrap;margin:0;padding:6px';
+d.textContent='OVF vw='+vw+' n='+out.length+'\n'+out.join('\n');document.body.appendChild(d);}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(run,600)});
+})();
+</script></body>
 </html>
