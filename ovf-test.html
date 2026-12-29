@@ -5,7 +5,7 @@ var Wd=(new URLSearchParams(location.search).get('w')||'430,390,375,360,320').sp
 var jobs=[];P.forEach(function(p){Wd.forEach(function(w){jobs.push([p,w])})});var lines=[];
 function next(){if(!jobs.length){document.getElementById('res').textContent='DONE\n'+lines.join('\n');return}
  var j=jobs.shift();var f=document.createElement('iframe');f.style.cssText='width:'+j[1]+'px;height:800px;border:0';
- document.getElementById('box').innerHTML='';document.getElementById('box').appendChild(f);f.src=j[0]+'?ovf=1';var t0=Date.now();
+ document.getElementById('box').innerHTML='';document.getElementById('box').appendChild(f);f.src=j[0]+'?ovf=1'+(location.search.indexOf('sb=1')>=0?'&sb=1':'');var t0=Date.now();
  var iv=setInterval(function(){try{var d=f.contentDocument.getElementById('ovf');if(d){clearInterval(iv);lines.push(j[0]+' @'+j[1]+': '+d.textContent.replace(/\n/g,' | '));document.getElementById('res').textContent=lines.join('\n');next()}}catch(e){}
   if(Date.now()-t0>20000){clearInterval(iv);lines.push(j[0]+' @'+j[1]+': TIMEOUT');next()}},300)}
 next();
