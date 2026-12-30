@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>ovf2</title><body><pre id=o>RUN</pre><script>
+const out=[],W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{for(const p of ['contact/index.html?svc=s6f','index.html'])for(const w of [320,360,390,430]){
+ const f=document.createElement('iframe');f.style.width=w+'px';f.style.height='800px';f.src=p;document.body.append(f);await new Promise(r=>f.onload=r);await W(600);const d=f.contentDocument,vw=d.documentElement.clientWidth;
+ for(const l of ['ru','tg','en','uz']){d.getElementById('l-'+l).click();await W(150);const bad=[];
+  d.querySelectorAll('#lead *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>vw+1||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX!=='auto'&&!/SELECT|TEXTAREA|INPUT/.test(e.tagName)))bad.push(e.tagName+'.'+e.className+':'+(e.textContent||'').trim().slice(0,30))});
+  out.push(p+' '+w+' '+l+' '+bad.length+(bad.length?' '+bad.slice(0,4).join(' | '):''))}
+ d.getElementById('l-ru').click();f.remove()}
+ o.textContent=out.join('\n')+'\nDONE'})();
+</script>
