@@ -679,7 +679,7 @@ tg:{hi:"Ассалому алейкум! Дархост барои ҳисоби 
 en:{hi:"Hello! Cleaning quote request from the Shahri Pok website.",n:"Name",c:"Company",t:"Phone",o:"Premises",a:"Area",s:"Service",m:"Comment",u:" m²"},
 uz:{"hi": "Assalomu alaykum! Shahri Pok saytidan tozalash narxini hisoblash uchun ariza.", "n": "Ism", "c": "Kompaniya", "t": "Telefon", "o": "Obyekt", "a": "Maydon", "s": "Xizmat", "m": "Izoh", "u": " m²"}
 };
-const ru={};const T0=document.title,UZT="Shahri Pok bilan ishni qanday boshlash: olti qadam";
+const ru={};const TGT="Чӣ тавр бо Шаҳри Пок корро оғоз кунем: шаш қадам",ENT="How to start working with Shahri Pok: six steps";const T0=document.title,UZT="Shahri Pok bilan ishni qanday boshlash: olti qadam";
 const els=[...document.querySelectorAll('[data-k]')];
 els.forEach(e=>{ru[e.dataset.k]=e.innerHTML});
 let lang='ru';
@@ -692,7 +692,7 @@ function setLang(l){
   document.querySelectorAll('[data-ka]').forEach(e=>{e.dataset.ru??=e.alt;const v=d[e.dataset.ka];e.alt=v??e.dataset.ru});document.querySelectorAll('[data-kl]').forEach(e=>{e.dataset.rl??=e.getAttribute('aria-label');e.setAttribute('aria-label',d[e.dataset.kl]??e.dataset.rl)});
   document.documentElement.lang=l;
   document.documentElement.dir='ltr';
-  document.title=l==='uz'?UZT:T0;
+  document.title=({uz:UZT,tg:TGT,en:ENT})[l]||T0;
   LS.forEach(x=>$('l-'+x).setAttribute('aria-pressed',l===x));
   try{localStorage.setItem('sp-lang',l)}catch(e){}
   fit();

@@ -9,7 +9,7 @@ function scan(doc,l){const bad=new Set(),w=doc.createTreeWalker(doc.body,NodeFil
  return [...bad]}
 (async()=>{for(const p of P){const f=document.createElement('iframe');f.style.width='400px';f.style.height='700px';f.src=p+'index.html';document.body.append(f);
  await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,800));const d=f.contentDocument;
- for(const l of ['tg','en','uz']){d.getElementById('l-'+l).click();await new Promise(r=>setTimeout(r,200));const b=scan(d,l);out.push('/'+p+' '+l+' '+b.length+(b.length?': '+b.join(' | '):''))}
+ for(const l of ['tg','en','uz']){d.getElementById('l-'+l).click();await new Promise(r=>setTimeout(r,200));const b=scan(d,l);out.push('/'+p+' '+l+' ['+d.title.slice(0,40)+'] '+b.length+(b.length?': '+b.join(' | '):''))}
  d.getElementById('l-ru').click();f.remove()}
  document.getElementById('o').textContent=out.join('\n')+'\nDONE'})();
 </script>
