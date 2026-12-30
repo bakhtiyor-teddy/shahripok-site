@@ -17,6 +17,7 @@
 
 ## Страницы
 - Услуги: https://shahripok.tj/services/
+- Для дома и коттеджа: https://shahripok.tj/cottage/
 - Объекты: https://shahripok.tj/objects/
 - Мойка фасадов: https://shahripok.tj/facade/
 - Озонирование: https://shahripok.tj/ozone/
