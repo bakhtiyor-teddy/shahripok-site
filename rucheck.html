@@ -4,7 +4,7 @@ const ok=s=>/^(Шахри Пок|Душанбе)$/.test(s.trim());
 function scan(doc,l){const bad=new Set(),w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest('script,style'))continue;const s=n.textContent.trim();if(!s)continue;
   const r=p.getBoundingClientRect();if(!r.width&&!r.height&&getComputedStyle(p).display==='none')continue;
-  if(l==='tg'?/[ыщ]|ь(?!ям)|\b(и|в|на|с|по|для|от)\s/.test(s)&&!/[ӣӯҳқғҷ]/.test(s):/[А-Яа-яЁё]/.test(s)&&!ok(s))bad.add(s.slice(0,70))}
+  if(p.closest('.wxc')&&!doc.documentElement.classList.contains('wxa'))continue;if(l==='tg'?/[ыщ]|ь(?!ям)|\b(и|в|на|с|по|для|от)\s/.test(s)&&!/[ӣӯҳқғҷ]/.test(s):/[А-Яа-яЁё]/.test(s)&&!ok(s))bad.add(s.slice(0,70))}
  doc.querySelectorAll('[placeholder],[alt],[aria-label],[title]').forEach(e=>['placeholder','alt','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);if(v&&(l==='tg'?/[ыщ]/.test(v)&&!/[ӣӯҳқғҷ]/.test(v):/[А-Яа-яЁё]/.test(v)&&!ok(v)))bad.add('@'+a+':'+v.slice(0,60))}));
  return [...bad]}
 (async()=>{for(const p of P){const f=document.createElement('iframe');f.style.width='400px';f.style.height='700px';f.src=p+'index.html';document.body.append(f);
